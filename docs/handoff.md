@@ -6,8 +6,8 @@ Updated 2026-11-12.
 
 - Merged to `main` and pushed, tagged `v5.0.0` on this fork. The `merge/v5.0.0` and
   `feat/alarm-dashboard-v4.3.0` branches are deleted.
-- Upstream v5.1.0 (security release, `b83e9da`) is merged locally as `7e32490`, **not pushed**.
-  On top of it, uncommitted: the homie-only sidebar fix in `panel.js` and manifest `5.1.0.1`.
+- Upstream v5.1.0 (security release, `b83e9da`) is merged as `7e32490`, with the homie-only
+  sidebar fix on top as `8adf9c2` (manifest `5.1.0.1`). Pushed, and tagged `v5.1.0` on this fork.
 - Deployed by SFTP to `/config/custom_components/homie_dashboard/` as the whole directory, md5
   identical on all 86 files, and running at manifest `5.1.0.1`. The previous directory is backed up
   on the host as `/config/homie_dashboard.bak-20261112-085231.tar.gz`.
@@ -39,7 +39,6 @@ Not verified: the Fire HD tablet itself.
 ## Exact next action
 
 1. pde checks the tablet, including a thermostat opened from the Climate chip and arm/disarm.
-   Then, on approval, commit the sidebar fix and push `main`.
 2. Then retire v4: delete `/config/www/community/homie-dashboard/` (its `config.js` holds the live
    long-lived token and is web-readable), the `homie-dash-v4` dashboard and the HACS Dashboard
    entry, and revoke that token.
@@ -66,6 +65,7 @@ Not verified: the Fire HD tablet itself.
 - Don't let `git merge` auto-resolve `index.html` from the v4.1.1 base: that silently brings in the
   whole v4.2.0 redesign. Future upstream merges should diff from the last merged upstream
   release, now v5.1.0 `b83e9da` (the merge base), which works.
-- This fork's `v5.0.0` tag is on the fork's merge, not on upstream's `5683565`, which carries the
-  same tag name upstream. `git fetch upstream --tags` reports that tag as rejected ("would clobber
-  existing tag"); that is expected. Do not force-fetch it over the fork's tag.
+- This fork's `v5.0.0` and `v5.1.0` tags are on the fork's own commits, not on upstream's
+  `5683565` and `b83e9da`, which carry the same tag names upstream. `git fetch upstream --tags`
+  reports both as rejected ("would clobber existing tag"); that is expected. Do not force-fetch
+  them over the fork's tags.
