@@ -4463,3 +4463,32 @@ test("the wizard keeps chips with duplicate entities or extra group keys as cust
   ] };
   assert.deepEqual(wizardResave([extra]), [extra]);
 });
+
+test("Reload dashboard reloads the top window, and this page when the top is unreachable", () => {
+  const source = fs.readFileSync(path.join(workDir, "index.html"), "utf8");
+  assert.match(
+    source,
+    /<div class="settings-footer">\s*<button class="settings-reset" id="settings-hard-reload" onclick="hardReloadDashboard\(\)">Reload dashboard<\/button>/,
+  );
+  const fnStart = source.indexOf("function hardReloadDashboard()");
+  assert.ok(fnStart > -1, "hardReloadDashboard must be found");
+  const body = source.slice(fnStart, source.indexOf("\n}", fnStart) + 2);
+
+  const reloads = [];
+  const run = (top) => {
+    const context = { window: { top, location: { reload: () => reloads.push("self") } } };
+    vm.createContext(context);
+    vm.runInContext(`${body}\nhardReloadDashboard();`, context);
+  };
+
+  run({ location: { reload: () => reloads.push("top") } });
+  assert.deepEqual(reloads, ["top"]);
+
+  reloads.length = 0;
+  run({
+    get location() {
+      throw new Error("cross-origin");
+    },
+  });
+  assert.deepEqual(reloads, ["self"]);
+});

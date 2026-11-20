@@ -22209,6 +22209,19 @@ function resetSettings() {
   openSettings(); // re-sync toggles
 }
 
+/* pde fork: after days on the wall tablet, parts of the UI can lose track of live state (music
+ * playing with no Now Playing overlay to stop it) and only a reboot recovered them. Reloading the
+ * top window, not just this iframe, rebuilds Home Assistant's frontend and its WebSocket along with
+ * the dashboard, which is what the reboot was doing. Falls back to this page if the parent is not
+ * reachable, as when index.html is opened on its own. */
+function hardReloadDashboard() {
+  try {
+    window.top.location.reload();
+  } catch (e) {
+    window.location.reload();
+  }
+}
+
 /* ─── ANALOG CLOCK OVERLAY ──────────────────────────────────────────────── */
 (function() {
   let _acOpen        = false;
@@ -23945,6 +23958,7 @@ _applyDailyI18n();
     </div>
 
     <div class="settings-footer">
+      <button class="settings-reset" id="settings-hard-reload" onclick="hardReloadDashboard()">Reload dashboard</button>
       <button class="settings-reset" onclick="resetSettings()">Reset to defaults</button>
       <button class="settings-reset" onclick="try{window.parent.homieBridge.openSetup()}catch(e){alert('Open the dashboard from the Home Assistant sidebar to use the setup wizard.')}">Open setup wizard</button>
       <div class="settings-version">Homie Dashboard <span style="text-transform:none">v<span id="settings-version-num"></span></span></div>
