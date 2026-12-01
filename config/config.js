@@ -306,6 +306,9 @@ const CONFIG = {
             // Cabinet, Globe Lamp, Reading Nook: the other three new Zigbee
             // lights (see Counter Lamp's comment above, Kitchen subGroup).
             { label: "Cabinet", entity: "light.living_room_living_room_cabinet" },
+            // 2026-12-01: a fifth and sixth Zigbee plug lamp.
+            { label: "Clock Corner Lamp", entity: "light.living_room_clock_corner_lamp" },
+            { label: "Console Lamp", entity: "light.living_room_console_lamp" },
             { label: "East Seating", entity: "light.living_room_east_seating" },
             { label: "Globe Lamp", entity: "light.living_room_globe_lamp" },
             { label: "Pathway", entity: "light.living_room_pathway" },
@@ -701,10 +704,11 @@ const CONFIG = {
                 // "every light in the house" silently excluded them from
                 // both directions — found live when a Visitors off-tap left
                 // them lit. See homie-scenes-chip.md's "Ninth pass".
-                // 2026-12-01: a fifth Zigbee plug lamp, the Living Room's
-                // Clock corner lamp. See homie-scenes-chip.md's
-                // "Fourteenth pass".
+                // 2026-12-01: a fifth and sixth Zigbee plug lamp, the Living
+                // Room's Clock corner lamp and Console Lamp. See
+                // homie-scenes-chip.md's "Fourteenth pass".
                 "light.living_room_clock_corner_lamp",
+                "light.living_room_console_lamp",
               ],
               // Visitors specifically means every light in the house is on,
               // not "a light is on somewhere" — the any-on convention every
