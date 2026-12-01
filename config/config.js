@@ -701,6 +701,10 @@ const CONFIG = {
                 // "every light in the house" silently excluded them from
                 // both directions — found live when a Visitors off-tap left
                 // them lit. See homie-scenes-chip.md's "Ninth pass".
+                // 2026-12-01: a fifth Zigbee plug lamp, the Living Room's
+                // Clock corner lamp. See homie-scenes-chip.md's
+                // "Fourteenth pass".
+                "light.living_room_clock_corner_lamp",
               ],
               // Visitors specifically means every light in the house is on,
               // not "a light is on somewhere" — the any-on convention every

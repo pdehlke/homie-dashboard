@@ -2388,9 +2388,11 @@ test("control row and popup mappings match the approved design", () => {
   // Down to 32 as of 2026-09-08: light.outside_home_perimeter removed. It was
   // never a distinct fixture (folded into light.entry_door as an alias), and
   // the real Home Perimeter circuit has no Home Assistant entity to turn on.
-  assert.equal(visitors.entities.length, 32, "every room light, but not the seasonal Holiday circuit");
+  // Up to 33 as of 2026-12-01: light.living_room_clock_corner_lamp, a fifth
+  // Zigbee plug lamp.
+  assert.equal(visitors.entities.length, 33, "every room light, but not the seasonal Holiday circuit");
   assert.ok(visitors.entities.every((e) => e.startsWith("light.")));
-  assert.equal(new Set(visitors.entities).size, 32, "no duplicate entities");
+  assert.equal(new Set(visitors.entities).size, 33, "no duplicate entities");
   assert.ok(!visitors.entities.includes("light.outside_holiday"), "Holiday is Lights-chip only, not part of Visitors");
   assert.ok(!visitors.entities.includes("light.outside_home_perimeter"), "Home Perimeter has no HA entity to include");
   for (const outdoor of [
@@ -2402,6 +2404,7 @@ test("control row and popup mappings match the approved design", () => {
   for (const zigbee of [
     "light.living_room_globe_lamp", "light.living_room_reading_nook",
     "light.living_room_living_room_cabinet", "light.kitchen_kitchen_counter_lamp",
+    "light.living_room_clock_corner_lamp",
   ]) {
     assert.ok(visitors.entities.includes(zigbee), `Visitors must include ${zigbee}`);
   }
